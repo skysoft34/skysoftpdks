@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SKYSOFT Mobil PDKS</title>
+<style>
+  :root {
+    --ink: #102033;
+    --ink-2: #1b3148;
+    --paper: #f3efe6;
+    --card: #fffdf8;
+    --line: #e3d9c8;
+    --amber: #e0891a;
+    --amber-deep: #8a4e08;
+    --green: #1b6b4a;
+    --green-soft: #e5f3ec;
+    --red: #8d2d2d;
+    --red-soft: #f8e8e4;
+    --muted: #6e655b;
+    --shadow: 0 14px 40px rgba(16, 32, 51, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #24384e 0%, transparent 55%),
+      var(--ink);
+    color: var(--ink);
+    min-height: 100dvh;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  .kabuk {
+    width: min(440px, 100%);
+    margin: 0 auto;
+    min-height: 100dvh;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  header.serit {
+    background: var(--ink);
+    color: #f6f1e7;
+    padding: calc(18px + env(safe-area-inset-top)) 20px 16px;
+  }
+  .marka {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .marka strong {
+    letter-spacing: 0.22em;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .marka span { color: #d7c4a4; font-size: 12px; }
+  header.serit h1 {
+    margin: 10px 0 0;
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  header.serit p {
+    margin: 4px 0 0;
+    color: #c9d0d8;
+    font-size: 14px;
+  }
+  main { flex: 1; padding: 18px 16px 24px; }
+  .kart {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 12px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  input:focus { outline: 2px solid var(--amber); border-color: transparent; }
+  .birincil, .ikincil, .tehlike {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-weight: 700;
+  }
+  .birincil { background: var(--amber); color: #2b1903; margin-top: 18px; }
+  .birincil:disabled, .ikincil:disabled { opacity: 0.45; cursor: default; }
+  .ikincil { background: var(--ink); color: #f6f1e7; }
+  .tehlike { background: transparent; color: var(--red); border: 1px solid #e4c7c1; }
+  .ipucu {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .hata {
+    display: none;
+    margin-top: 12px;
+    background: var(--red-soft);
+    color: var(--red);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .hata.gorunur { display: block; }
+  .saat-karti {
+    padding: 18px 18px 16px;
+    position: relative;
+  }
+  .saat-karti::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(224, 137, 26, 0.55);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .saat {
+    font-variant-numeric: tabular-nums;
+    font-size: 56px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 8px 0 4px;
+  }
+  .tarih { color: var(--muted); font-size: 14px; }
+  .durum {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .durum.disarida { background: #efe7da; color: var(--ink-2); }
+  .durum.iceride { background: var(--green-soft); color: var(--green); }
+  .nokta {
+    width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+  }
+  .aksiyonlar { display: grid; gap: 10px; margin-top: 14px; }
+  .vurus {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 16px;
+  }
+  .vurus small { display: block; font-weight: 500; opacity: 0.75; margin-top: 2px; }
+  .alt-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    background: #fffdf8;
+    border-top: 1px solid var(--line);
+    position: sticky;
+    bottom: 0;
+  }
+  .alt-nav button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 10px 4px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .alt-nav button.secili { background: var(--ink); color: #f6f1e7; }
+  .liste { display: grid; gap: 8px; }
+  .satir {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    align-items: center;
+  }
+  .satir b { display: block; font-size: 15px; }
+  .satir span { color: var(--muted); font-size: 13px; }
+  .rozet {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 6px 8px;
+    border-radius: 999px;
+  }
+  .rozet.giris { background: var(--green-soft); color: var(--green); }
+  .rozet.cikis { background: var(--red-soft); color: var(--red); }
+  .gun-baslik {
+    margin: 16px 2px 8px;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: capitalize;
+  }
+  .bos { color: var(--muted); padding: 28px 8px; text-align: center; }
+  .kimlik { padding: 18px; }
+  .kimlik h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.03em; }
+  .kimlik .sicil { font-variant-numeric: tabular-nums; font-size: 20px; letter-spacing: 0.08em; }
+  .bildirim {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #f6f1e7;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .bildirim.gorunur { display: block; }
+  .gizli { display: none !important; }
+</style>
+</head>
+<body>
+<div class="kabuk">
+  <header class="serit">
+    <div class="marka"><strong>SKYSOFT</strong><span id="surum">Mobil PDKS</span></div>
+    <h1 id="baslik">Personel girişi</h1>
+    <p id="altbaslik">Sicil numaranızla devam edin.</p>
+  </header>
+  <main id="ana"></main>
+  <nav class="alt-nav gizli" id="menu">
+    <button type="button" id="nav-bugun">Bugün</button>
+    <button type="button" id="nav-hareket">Hareketler</button>
+    <button type="button" id="nav-kart">Kart</button>
+  </nav>
+</div>
+<script>
+/* Müşteri kurulumu: yalnızca bu bloğu düzenleyin. */
+const AYAR = {
+  firmaAdi: "Örnek Tesis",
+  apiBase: "",
+  konumZorunlu: false,
+  surum: "1.0.0"
+};
+const DEMO = { sicil: "1001", sifre: "1001", ad: "Ayşe Demir", birim: "Üretim" };
+const ANAHTAR = "skysoft-pdks-mobil-v1";
+const TZ = "Europe/Istanbul";
+
+const bellek = { oturum: null, hareketler: [] };
+
+function oku() {
+  try {
+    const ham = localStorage.getItem(ANAHTAR);
+    if (!ham) return;
+    const veri = JSON.parse(ham);
+    bellek.oturum = veri.oturum || null;
+    bellek.hareketler = Array.isArray(veri.hareketler) ? veri.hareketler : [];
+  } catch (e) { /* gizli pencerede bellek yeter */ }
+}
+function yaz() {
+  try {
+    localStorage.setItem(ANAHTAR, JSON.stringify({ oturum: bellek.oturum, hareketler: bellek.hareketler }));
+  } catch (e) { /* yok say */ }
+}
+
+function istanbul(iso, secenek) {
+  return new Date(iso).toLocaleString("tr-TR", Object.assign({ timeZone: TZ }, secenek));
+}
+function saatKisa(iso) {
+  return new Date(iso).toLocaleTimeString("tr-TR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+}
+function gunAnahtar(iso) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: TZ });
+}
+function gunBaslik(iso) {
+  return new Date(iso).toLocaleDateString("tr-TR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
+}
+function sirali() {
+  return bellek.hareketler.slice().sort((a, b) => a.zaman.localeCompare(b.zaman));
+}
+function sonHareket() {
+  const dizi = sirali();
+  return dizi.length ? dizi[dizi.length - 1] : null;
+}
+function iceride() {
+  const son = sonHareket();
+  return !!(son && son.tur === "giris");
+}
+function onizleme() { return !String(AYAR.apiBase || "").trim(); }
+
+async function api(yol, secenek) {
+  const kok = String(AYAR.apiBase).replace(/\/$/, "");
+  const baslik = { "Content-Type": "application/json" };
+  if (bellek.oturum && bellek.oturum.token) baslik.Authorization = "Bearer " + bellek.oturum.token;
+  const denetim = new AbortController();
+  const zaman = setTimeout(() => denetim.abort(), 12000);
+  try {
+    const yanit = await fetch(kok + yol, Object.assign({ headers: baslik, signal: denetim.signal }, secenek || {}));
+    const metin = await yanit.text();
+    let govde = null;
+    try { govde = metin ? JSON.parse(metin) : null; } catch (e) { govde = { mesaj: metin }; }
+    if (!yanit.ok) {
+      const hata = new Error((govde && (govde.mesaj || govde.message)) || "Sunucu yanıt vermedi.");
+      hata.durum = yanit.status;
+      throw hata;
+    }
+    return govde;
+  } finally {
+    clearTimeout(zaman);
+  }
+}
+
+function konumAl() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) { resolve(null); return; }
+    let bitti = false;
+    const bitir = (deger) => { if (!bitti) { bitti = true; resolve(deger); } };
+    const sayac = setTimeout(() => bitir(null), 8000);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        clearTimeout(sayac);
+        bitir({
+          enlem: Number(pos.coords.latitude.toFixed(6)),
+          boylam: Number(pos.coords.longitude.toFixed(6)),
+          dogruluk: Math.round(pos.coords.accuracy)
+        });
+      },
+      () => { clearTimeout(sayac); bitir(null); },
+      { enableHighAccuracy: true, timeout: 7000, maximumAge: 15000 }
+    );
+  });
+}
+
+const ana = document.getElementById("ana");
+const menu = document.getElementById("menu");
+let ekran = "giris";
+
+function baslikAyarla(baslik, alt) {
+  document.getElementById("baslik").textContent = baslik;
+  document.getElementById("altbaslik").textContent = alt;
+}
+
+function ciz() {
+  menu.classList.toggle("gizli", !bellek.oturum);
+  document.querySelectorAll("#menu button").forEach((dugme) => {
+    dugme.classList.toggle("secili", dugme.id === "nav-" + (ekran === "bugun" ? "bugun" : ekran));
+  });
+  if (!bellek.oturum) { cizGiris(); return; }
+  if (ekran === "hareket") cizHareket();
+  else if (ekran === "kart") cizKart();
+  else cizBugun();
+}
+
+function cizGiris() {
+  baslikAyarla("Personel girişi", AYAR.firmaAdi);
+  const ipucu = onizleme()
+    ? "<p class='ipucu'>Kurulum önizlemesi. Sicil <b>1001</b>, şifre <b>1001</b>. Canlı kurulumda AYAR.apiBase doldurulunca bu satır kaybolur.</p>"
+    : "";
+  ana.innerHTML =
+    "<form class='kart' id='form' style='padding:18px'>" +
+      "<label for='sicil'>Sicil no</label>" +
+      "<input id='sicil' name='sicil' inputmode='numeric' autocomplete='username' required>" +
+      "<label for='sifre'>Şifre</label>" +
+      "<input id='sifre' name='sifre' type='password' autocomplete='current-password' required>" +
+      "<p class='hata' id='hata'></p>" +
+      "<button class='birincil' id='btn-oturum' type='submit'>Giriş yap</button>" +
+      ipucu +
+    "</form>";
+  document.getElementById("form").addEventListener("submit", oturumAc);
+}
+
+function hataGoster(metin) {
+  const kutu = document.getElementById("hata");
+  if (!kutu) return;
+  kutu.textContent = metin;
+  kutu.classList.add("gorunur");
+}
+
+async function oturumAc(olay) {
+  olay.preventDefault();
+  const sicil = document.getElementById("sicil").value.trim();
+  const sifre = document.getElementById("sifre").value;
+  const dugme = document.getElementById("btn-oturum");
+  dugme.disabled = true;
+  try {
+    if (onizleme()) {
+      if (sicil !== DEMO.sicil || sifre !== DEMO.sifre) throw new Error("Sicil veya şifre hatalı.");
+      bellek.oturum = { sicil: DEMO.sicil, ad: DEMO.ad, birim: DEMO.birim, token: "" };
+    } else {
+      const yanit = await api("/mobil/oturum", { method: "POST", body: JSON.stringify({ sicil, sifre }) });
+      bellek.oturum = { sicil: yanit.sicil || sicil, ad: yanit.ad || sicil, birim: yanit.birim || "", token: yanit.token || "" };
+      const liste = await api("/mobil/hareketler");
+      bellek.hareketler = (liste && liste.hareketler) || [];
+    }
+    yaz();
+    ekran = "bugun";
+    ciz();
+  } catch (e) {
+    if (e.durum === 401) hataGoster("Sicil veya şifre hatalı.");
+    else hataGoster(e.name === "AbortError" ? "Sunucuya ulaşılamadı." : e.message);
+    dugme.disabled = false;
+  }
+}
+
+function cizBugun() {
+  const kisi = bellek.oturum;
+  const icerde = iceride();
+  baslikAyarla(kisi.ad, AYAR.firmaAdi + (kisi.birim ? " · " + kisi.birim : ""));
+  const simdi = new Date().toISOString();
+  ana.innerHTML =
+    "<section class='kart saat-karti'>" +
+      "<div class='tarih' id='tarih'>" + gunBaslik(simdi) + "</div>" +
+      "<div class='saat' id='saat'>" + saatKisa(simdi) + "</div>" +
+      "<div class='durum " + (icerde ? "iceride" : "disarida") + "' id='durum'><i class='nokta'></i>" +
+        (icerde ? "İçeridesiniz" : "Dışarıdasınız") + "</div>" +
+    "</section>" +
+    "<div class='aksiyonlar'>" +
+      "<button class='birincil vurus' id='btn-giris' type='button' " + (icerde ? "disabled" : "") + ">Giriş kaydet<small>Mesai başlangıcı</small></button>" +
+      "<button class='ikincil vurus' id='btn-cikis' type='button' " + (icerde ? "" : "disabled") + ">Çıkış kaydet<small>Mesai bitişi</small></button>" +
+    "</div>" +
+    "<div class='bildirim' id='bildirim'></div>";
+  document.getElementById("btn-giris").addEventListener("click", () => hareketYaz("giris"));
+  document.getElementById("btn-cikis").addEventListener("click", () => hareketYaz("cikis"));
+}
+
+async function hareketYaz(tur) {
+  if (tur === "giris" && iceride()) return;
+  if (tur === "cikis" && !iceride()) return;
+  const girisDugme = document.getElementById("btn-giris");
+  const cikisDugme = document.getElementById("btn-cikis");
+  girisDugme.disabled = true;
+  cikisDugme.disabled = true;
+  const konum = await konumAl();
+  if (AYAR.konumZorunlu && !konum) {
+    bildirim("Konum alınamadı. Hareket kaydedilmedi.", true);
+    girisDugme.disabled = iceride();
+    cikisDugme.disabled = !iceride();
+    return;
+  }
+  const kayit = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+    tur: tur,
+    zaman: new Date().toISOString(),
+    enlem: konum ? konum.enlem : null,
+    boylam: konum ? konum.boylam : null,
+    dogruluk: konum ? konum.dogruluk : null
+  };
+  try {
+    if (!onizleme()) {
+      const yanit = await api("/mobil/hareket", { method: "POST", body: JSON.stringify(kayit) });
+      if (yanit && yanit.id) kayit.id = yanit.id;
+      if (yanit && yanit.zaman) kayit.zaman = yanit.zaman;
+    }
+    bellek.hareketler.push(kayit);
+    yaz();
+    cizBugun();
+    const yer = konum
+      ? "Konum alındı (±" + konum.dogruluk + " m)."
+      : "Konum alınamadı, saat yine de işlendi.";
+    bildirim((tur === "giris" ? "Giriş" : "Çıkış") + " kaydedildi · " + saatKisa(kayit.zaman) + ". " + yer);
+  } catch (e) {
+    if (e.durum === 401) { bellek.oturum = null; yaz(); ciz(); return; }
+    cizBugun();
+    bildirim(e.name === "AbortError" ? "Sunucuya ulaşılamadı." : e.message, true);
+  }
+}
+
+function bildirim(metin, hata) {
+  const kutu = document.getElementById("bildirim");
+  if (!kutu) return;
+  kutu.textContent = metin;
+  kutu.classList.add("gorunur");
+  kutu.style.background = hata ? "#8d2d2d" : "#102033";
+}
+
+function cizHareket() {
+  baslikAyarla("Hareketler", "Son giriş ve çıkışlar");
+  const dizi = sirali().slice().reverse();
+  if (!dizi.length) {
+    ana.innerHTML = "<p class='bos' id='liste'>Henüz hareket yok. Bugün ekranından giriş kaydedin.</p>";
+    return;
+  }
+  let html = "<div id='liste'>";
+  let sonGun = "";
+  dizi.forEach((kayit) => {
+    const gun = gunAnahtar(kayit.zaman);
+    if (gun !== sonGun) {
+      html += "<div class='gun-baslik'>" + gunBaslik(kayit.zaman) + "</div>";
+      sonGun = gun;
+    }
+    const yer = kayit.enlem != null ? kayit.enlem + ", " + kayit.boylam : "konum yok";
+    html += "<article class='kart satir'><div><b>" + saatKisa(kayit.zaman) + "</b><span>" + yer + "</span></div>" +
+      "<span class='rozet " + kayit.tur + "'>" + (kayit.tur === "giris" ? "GİRİŞ" : "ÇIKIŞ") + "</span></article>";
+  });
+  html += "</div>";
+  ana.innerHTML = html;
+}
+
+function cizKart() {
+  const kisi = bellek.oturum;
+  baslikAyarla("Personel kartı", AYAR.firmaAdi);
+  ana.innerHTML =
+    "<section class='kart kimlik'>" +
+      "<div class='tarih'>" + escapeHtml(AYAR.firmaAdi) + "</div>" +
+      "<h2>" + escapeHtml(kisi.ad) + "</h2>" +
+      "<div class='sicil' id='sicil-no'>" + escapeHtml(kisi.sicil) + "</div>" +
+      "<p class='ipucu'>" + escapeHtml(kisi.birim || "Birim tanımsız") + "</p>" +
+    "</section>" +
+    "<div class='aksiyonlar'>" +
+      "<button class='tehlike' id='btn-cikis-oturum' type='button'>Oturumu kapat</button>" +
+    "</div>";
+  document.getElementById("btn-cikis-oturum").addEventListener("click", () => {
+    bellek.oturum = null;
+    yaz();
+    ekran = "giris";
+    ciz();
+  });
+}
+
+function escapeHtml(metin) {
+  return String(metin).replace(/[&<>"']/g, (k) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[k]));
+}
+
+document.getElementById("surum").textContent = "v" + AYAR.surum;
+document.getElementById("nav-bugun").addEventListener("click", () => { ekran = "bugun"; ciz(); });
+document.getElementById("nav-hareket").addEventListener("click", () => { ekran = "hareket"; ciz(); });
+document.getElementById("nav-kart").addEventListener("click", () => { ekran = "kart"; ciz(); });
+
+setInterval(() => {
+  const saat = document.getElementById("saat");
+  if (!saat) return;
+  const simdi = new Date().toISOString();
+  saat.textContent = saatKisa(simdi);
+  const tarih = document.getElementById("tarih");
+  if (tarih) tarih.textContent = gunBaslik(simdi);
+}, 1000);
+
+if (new URLSearchParams(location.search).has("sifirla")) {
+  try { localStorage.removeItem(ANAHTAR); } catch (e) { /* yok say */ }
+} else {
+  oku();
+}
+if (bellek.oturum) ekran = "bugun";
+ciz();
+</script>
+</body>
+</html>
