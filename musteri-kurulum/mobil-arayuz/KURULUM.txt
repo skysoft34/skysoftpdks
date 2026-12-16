@@ -1,0 +1,34 @@
+SKYSOFT Mobil PDKS — müşteri kurulum notu
+Dosya: mobil-arayuz.html (tek dosya, ek paket gerekmez)
+
+1. musteri-kurulum/mobil-arayuz klasörünü müşteri sunucusunun web köküne kopyalayın.
+   IIS örneği:    C:\inetpub\wwwroot\pdks\mobil-arayuz
+   Linux örneği:  /var/www/pdks/mobil-arayuz
+2. mobil-arayuz.html içindeki AYAR bloğunu tesis bilgisiyle doldurun.
+   firmaAdi     ekranda görünen tesis adı
+   apiBase      müşteri PDKS adresinin sonuna /api eklenmeden kök
+                örnek: http://192.168.1.10:8080/pdks/api
+   konumZorunlu true ise konum alınmadan hareket kaydı yazılmaz
+3. apiBase boşken kurulum önizlemesi açıktır.
+   Sicil 1001, şifre 1001. Canlı adresi yazınca bu hesap kapanır.
+4. Personel telefonundan şu adresi açın:
+   http://SUNUCU/pdks/mobil-arayuz/mobil-arayuz.html
+   Tarayıcı menüsünden ana ekrana eklenebilir.
+
+Sunucunun açması gereken yollar (apiBase altına):
+  POST /mobil/oturum
+       gövde: { "sicil", "sifre" }
+       200:   { "sicil", "ad", "birim", "token" }
+       401:   sicil veya şifre hatalı
+  GET  /mobil/hareketler
+       başlık: Authorization: Bearer <token>
+       200:   { "hareketler": [ { "id", "tur", "zaman", "enlem", "boylam" } ] }
+       tur: "giris" veya "cikis"
+       zaman: ISO-8601
+  POST /mobil/hareket
+       başlık: Authorization: Bearer <token>
+       gövde: { "tur", "zaman", "enlem", "boylam", "dogruluk" }
+       200:   kaydedilen hareket
+
+Saatler ekranda Europe/Istanbul olarak gösterilir.
+Destek: info@skysoftteknoloji.com · +90 537 731 76 66

@@ -1,0 +1,37 @@
+SKYSOFT Mobil PDKS — müşteri güncellemesi
+Sürüm: 1.0.0
+Kaynak dal: cursor/mobil-arayuz-kurulum-f357
+Kaynak commit: 31ecd2b
+Paket tarihi: 14 Aralık 2026 (Europe/Istanbul)
+
+Bu klasörün tamamını tesis sunucusunun web köküne kopyalayın.
+Var olan mobil-arayuz klasörünün üzerine yazılır.
+
+Hedef:
+  IIS:   C:\inetpub\wwwroot\pdks\mobil-arayuz
+  Linux: /var/www/pdks/mobil-arayuz
+
+Kopyalanan dosyalar:
+  mobil-arayuz.html
+  KURULUM.txt
+  GUNCELLEME.txt
+
+Telefonda açılacak adres:
+  http://SUNUCU/pdks/mobil-arayuz/mobil-arayuz.html
+
+Tesis adı ve PDKS adresi bu pakette yok. Bunlar müşteriye özeldir.
+mobil-arayuz.html içindeki AYAR bloğu şu an:
+  firmaAdi: "Örnek Tesis"
+  apiBase: ""
+Daha önce doldurulmuş bir AYAR varsa, kopyadan sonra firmaAdi ve apiBase
+değerlerini eski dosyadan geri yazın.
+
+Bu depoda PDKS API uygulaması yok. Canlı sicil için müşteri sunucusunun
+açması gereken yollar KURULUM.txt içindedir:
+  POST /mobil/oturum
+  GET  /mobil/hareketler
+  POST /mobil/hareket
+apiBase boşken önizleme hesabı geçerlidir: sicil 1001, şifre 1001.
+
+Pull request birleştirilmedi. main dalında bu klasör yoktur.
+PR: https://github.com/skysoft34/skysoftpdks/pull/1
